@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sessions": {
+      "$code": {
+        ".read": "$code.matches(/^[A-Z0-9]{6}$/)",
+        ".write": "$code.matches(/^[A-Z0-9]{6}$/)",
+        "groups": {
+          "$g": {
+            "owner": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "before": { "$i": { ".validate": "newData.isBoolean()" } },
+            "after": { "$i": { ".validate": "newData.isBoolean()" } }
+          }
+        },
+        "phase": { ".validate": "newData.val() === 'before' || newData.val() === 'after'" }
+      }
+    }
+  }
+}
