@@ -45,7 +45,21 @@
 
 ## 3. 인터넷 주소에 올리기
 
-태블릿이 QR코드로 접속하려면 이 폴더(`lab-check`)가 인터넷 주소(https)에 올라가 있어야 합니다. GitHub Pages, Firebase Hosting 등 정적 웹 호스팅이면 어디든 됩니다.
+태블릿이 QR코드로 접속하려면 이 폴더(`lab-check`)가 인터넷 주소(https)에 올라가 있어야 합니다.
+
+### Vercel로 올리기 (이 저장소 기준)
+
+저장소 맨 위의 `vercel.json`이 사이트 주소 `/`를 이 `lab-check` 폴더로 연결해 둡니다. 빌드 과정은 없습니다.
+
+1. https://vercel.com 에 GitHub 계정으로 로그인합니다.
+2. **Add New… → Project** 에서 `school` 저장소를 **Import** 합니다.
+3. 설정은 그대로 둡니다. Framework Preset은 **Other**, Root Directory는 `./`, Build Command는 비워 둡니다. **Deploy** 를 누릅니다.
+4. 1분쯤 뒤 `https://○○○.vercel.app` 주소가 나옵니다.
+   - 교사 화면: `https://○○○.vercel.app/`
+   - 학생 화면: 교사 화면의 QR코드가 `…/student.html?s=코드`로 연결합니다.
+5. 이후 GitHub에 올릴 때마다 Vercel이 자동으로 다시 배포합니다.
+
+> Firebase를 설정하기 전에는 "로컬 시험 모드"라서, 교사 컴퓨터와 학생 태블릿이 **연동되지 않습니다**. 실제 수업에 쓰려면 2번(Firebase 연결)을 먼저 마치세요.
 
 올린 뒤 카카오톡 등에 링크를 보냈을 때 미리보기 그림(`img/og-image.jpg`)이 나오게 하려면, `index.html`과 `student.html` 위쪽의 `og:image` 값을 전체 주소로 바꾸세요. 예: `https://내주소.web.app/img/og-image.jpg`. 카카오톡은 한 번 읽은 미리보기를 기억하므로, 바꾼 뒤에는 카카오 개발자 사이트의 "공유 디버거"에서 캐시를 지우면 바로 반영됩니다.
 
